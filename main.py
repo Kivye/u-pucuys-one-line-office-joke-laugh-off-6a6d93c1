@@ -32,6 +32,8 @@ def _validate(text: str) -> None:
     assert text.count(".") == 1 and text.endswith("."), "gate: one sentence"
     assert sum(ch.isdigit() for ch in text) <= 1, "gate: at most one number"
     assert text.split()[-1] == "year.", "gate: punch at final word"
+    assert text == text.strip(), "gate: no leading/trailing whitespace"
+    assert "  " not in text, "gate: tight line, no double spaces"
 
 
 def main() -> None:
